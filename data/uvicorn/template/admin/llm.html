@@ -867,17 +867,18 @@
             <table class="llm-table" style="margin-top: 0;">
                 <thead>
                 <tr>
-                    <th style="width: 25%;">Пользователь</th>
-                    <th style="width: 30%;">Модель</th>
-                    <th style="width: 10%;">Запросов</th>
-                    <th style="width: 10%;">Ошибок</th>
-                    <th style="width: 12%;">↑ Вход</th>
-                    <th style="width: 13%;">↓ Выход</th>
+                    <th style="width: 20%;">Пользователь</th>
+                    <th style="width: 27%;">Модель</th>
+                    <th style="width: 9%;">Запросов</th>
+                    <th style="width: 9%;">Ошибок</th>
+                    <th style="width: 11%;">↑ Вход</th>
+                    <th style="width: 11%;">↓ Выход</th>
+                    <th style="width: 13%;" title="Среднее: выходные токены / время ответа, по удачным запросам">Ток/сек (ср.)</th>
                 </tr>
                 </thead>
                 <tbody id="usageStatsBody">
                 <tr>
-                    <td colspan="6" class="empty-note">Загрузка...</td>
+                    <td colspan="7" class="empty-note">Загрузка...</td>
                 </tr>
                 </tbody>
             </table>
@@ -1358,7 +1359,7 @@
             if (!rows.length) {
                 const row = document.createElement('tr');
                 const cell = el('td', 'empty-note', 'Запросов за период не было');
-                cell.colSpan = 6;
+                cell.colSpan = 7;
                 row.appendChild(cell);
                 usageStatsBody.appendChild(row);
                 return;
@@ -1375,6 +1376,7 @@
                 row.appendChild(errorsCell);
                 row.appendChild(el('td', null, r.tokens_input ? Number(r.tokens_input).toLocaleString() : '—'));
                 row.appendChild(el('td', null, r.tokens_output ? Number(r.tokens_output).toLocaleString() : '—'));
+                row.appendChild(el('td', null, r.tokens_per_sec != null ? r.tokens_per_sec.toFixed(1) : '—'));
                 usageStatsBody.appendChild(row);
             });
         } catch (e) {

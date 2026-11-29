@@ -324,7 +324,14 @@ async def llm_usage_stats(node_id: int | None = None, node: str = "", days: int 
             f"""
             SELECT u.id AS user_id, u.username, r.llm_id, l.name AS llm_name,
                    COUNT(*) AS requests, SUM(r.status_code >= 400) AS errors,
-                   SUM(r.tokens_input) AS tokens_input, SUM(r.tokens_output) AS tokens_output
+                   SUM(r.tokens_input) AS tokens_input, SUM(r.tokens_output) AS tokens_output,
+                   -- Скорость: выходные токены / время ответа, суммой по запросам
+                   -- (взвешенно: длинный ответ весит больше короткого). Берём только
+                   -- удачные запросы, у которых есть и то и другое.
+                   SUM(CASE WHEN r.status_code < 400 AND r.duration_ms > 0 AND r.tokens_output > 0
+                            THEN r.tokens_output END) AS speed_tokens,
+                   SUM(CASE WHEN r.status_code < 400 AND r.duration_ms > 0 AND r.tokens_output > 0
+                            THEN r.duration_ms END) AS speed_ms
             FROM llm_request r
             JOIN llm l ON l.id = r.llm_id
             LEFT JOIN `user` u ON u.id = r.user_id
@@ -341,6 +348,9 @@ async def llm_usage_stats(node_id: int | None = None, node: str = "", days: int 
             row['errors'] = int(row['errors'] or 0)
             row['tokens_input'] = int(row['tokens_input'] or 0)
             row['tokens_output'] = int(row['tokens_output'] or 0)
+            speed_ms = int(row.pop('speed_ms') or 0)
+            speed_tokens = int(row.pop('speed_tokens') or 0)
+            row['tokens_per_sec'] = round(speed_tokens * 1000 / speed_ms, 1) if speed_ms else None
 
     return {"result": {"days": days, "node_id": node_id, "node": node,
                        "rows": rows}}
