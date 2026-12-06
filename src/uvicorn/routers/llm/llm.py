@@ -5,6 +5,7 @@ from datetime import datetime
 import httpx
 from fastapi import APIRouter, Depends, HTTPException
 
+from ai.provider.ai_provider_registry import ai_provider_registry_get
 from src.ai.ai_llm import ai_llm_provider
 from config.config import config_get
 from mysql_.mysql_ import mysql_get_db_async
@@ -430,14 +431,16 @@ async def llm_ping(llm_id: int, user=Depends(AuthChecker([AuthPermission.LLM_UPD
     env_suffix = '_API_URL'
 
     if provider == 'gx10':
+        # Адрес и ключ — у самого провайдера: у gx10 они свои на каждое имя
+        # (`GX10_<SIZE>_API_URL` / `GX10_<SIZE>_API_KEY`, иначе общий ключ).
+        # Своя копия этого правила здесь отстала от провайдера и пинговала
+        # vLLM ключом llama — 401 на живой модели.
         model_name = llm['name'].split('/')[-1]
-        model_size = model_name.split('-')[-1].upper()
-        env_suffix = f'_{model_size}{env_suffix}'
-        base_url = config_get(provider.upper() + env_suffix) if provider else ''
+        env_suffix = f'_{model_name.split("-")[-1].upper()}{env_suffix}'
+        base_url, api_key = ai_provider_registry_get(llm['name']).raw_endpoint(model_name)
     else:
         base_url = config_get(provider.upper() + env_suffix) if provider else ''
-
-    api_key = config_get(provider.upper() + '_API_KEY') if provider else ''
+        api_key = config_get(provider.upper() + '_API_KEY') if provider else ''
 
     if not provider:
         ping['error'] = 'Провайдер не определен по имени модели'
