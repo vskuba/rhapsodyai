@@ -23,11 +23,17 @@
 
 ### `llm` — справочник моделей
 ```sql
-id, name (e.g. "openrouter/gpt-4o"), provider, api_key, api_url,
-output_type  -- типы вывода через запятую: "text", "image", "text,image"
-chunk_size   -- JSON-кеш скорости: {"10": 7000, ...}
+id, name (e.g. "openrouter/gpt-4o"),
+input_type        -- типы входа через запятую: "text", "image", "text,image"
+output_type       -- типы вывода через запятую: "text", "image", "text,image"
+reasoning_disable -- 1 — не передавать модели размышления (см. 20260826173000)
+chunk_size        -- JSON-кеш скорости: {"10": 7000, ...}
 chunk_size_refresh_at
 ```
+Колонок `provider`, `api_key`, `api_url` в таблице **нет**: провайдер определяется
+по префиксу `name` (см. «Провайдеры LLM» ниже), а адрес и ключ приходят из
+окружения — `<PROVIDER>_API_URL` / `<PROVIDER>_API_KEY`, у `gx10` — свои на каждый
+размер (`GX10_<SIZE>_API_URL` / `GX10_<SIZE>_API_KEY`).
 
 ### `node_llm` — привязка LLM к ноде (M:N с приоритетом)
 ```sql
