@@ -20,7 +20,7 @@
 
 ⚠ **`data:`-URI обязателен.** Путь к файлу и ссылка не работают: vision-сервер
 не имеет доступа к чужой файловой системе и сам за картинками не ходит
-(`py_modules/docs/vision_llm.md`, §3).
+(`clacoto/docs/vision_llm.md`, §3).
 """
 
 import json

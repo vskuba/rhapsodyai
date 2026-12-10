@@ -528,7 +528,7 @@ CREATE TABLE `agent_workflow_trace_step` (
     CONSTRAINT `fk_wrs_llm` FOREIGN KEY (`llm_id`) REFERENCES `llm` (`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
--- Журнал событий event-системы (py_modules/event_/event_.py): аудит + лента
+-- Журнал событий event-системы (clacoto/event_/event_.py): аудит + лента
 -- для Telegram Mini App. Без FK - события системные и не привязаны к ноде.
 CREATE TABLE `event_log` (
     `id` INT AUTO_INCREMENT PRIMARY KEY,

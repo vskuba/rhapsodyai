@@ -1,5 +1,5 @@
 """
-Уборка логов Cronicle — `py_modules/cronicle_/cronicle_log.py`.
+Уборка логов Cronicle — `clacoto/cronicle_/cronicle_log.py`.
 
 Cronicle ротирует свой суточный лог сам, но архивы не удаляет никогда: на проде
 их набралось 208 файлов и 30 МБ за месяц. Этот модуль их и сносит.

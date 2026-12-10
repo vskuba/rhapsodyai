@@ -587,7 +587,7 @@ for tool_name in UVICORN_TOOL_NAMES:
 app.state.jinja2_template.env.globals['GRAFANA_URL'] = config_get('GRAFANA_URL')
 
 
-# ⚠ Общая статика — submodule `dashboard` рядом с `py_modules`: раздача ищет
+# ⚠ Общая статика — submodule `dashboard` рядом с `clacoto`: раздача ищет
 # файл сперва у нас, потом там. Свой файл с тем же именем перекрывает общий.
 app.mount("/static",
           panel_static_files(public_static_path,

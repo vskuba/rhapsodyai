@@ -3,7 +3,7 @@
 -- ## ЗАЧЕМ
 --
 -- Срок был прибит в общем слое: `AI_FRAMEWORK_QUEUE_TTL = 60.0` в
--- `py_modules/ai/ai_thread.py`. Одно число мерило два разных случая:
+-- `clacoto/ai/ai_thread.py`. Одно число мерило два разных случая:
 --
 --   * **чат с человеком** — дольше минуты ждать вправду незачем: HTTP-запрос уже
 --     отвалился по 504, а запоздалый ответ собеседнику выдаёт бота;
@@ -25,9 +25,9 @@
 --
 -- ## Что меняется в коде (уже сделано, миграция лишь заводит значение)
 --
---   1. `py_modules/ai/framework/ai_framework_model.py` — поле
+--   1. `clacoto/ai/framework/ai_framework_model.py` — поле
 --      `llm_workflow_queue_ttl` у заявки, умолчание прежние 60 с;
---   2. `py_modules/ai/ai_thread.py` — диспетчер берёт срок **из заявки**;
+--   2. `clacoto/ai/ai_thread.py` — диспетчер берёт срок **из заявки**;
 --   3. `src/ai/ai_llm.py` — `ai_llm_queue_ttl_get()` читает настройку;
 --   4. `src/ai/framework/agent/ai_framework_manager.py` — заполняет поле при
 --      сборке модели.

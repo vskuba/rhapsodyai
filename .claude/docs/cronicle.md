@@ -121,7 +121,7 @@ Cronicle своя галочка, и «ключ работает» не знач
 
 | Путь | Что |
 |------|-----|
-| `py_modules/cronicle_/cronicle_api.py` | разговор с Cronicle: расписание, включатель, история, «последний удачный сегодня». Общий для проектов |
+| `clacoto/cronicle_/cronicle_api.py` | разговор с Cronicle: расписание, включатель, история, «последний удачный сегодня». Общий для проектов |
 | `dashboard/src/page/cronicle/cronicle_page_api.py` | `/api/cronicle/event`, `/event/{id}/enabled` |
 | `dashboard/template/admin/cronicle.html` | страница |
 
@@ -133,5 +133,5 @@ Cronicle своя галочка, и «ключ работает» не знач
 
 Ломалось это только у пишущих запросов — чтение типа не несёт, — поэтому копия
 выглядела рабочей, и беда ждала первого POST/PUT. Починено в
-`py_modules/uvicorn_/uvicorn_mirror.py`; помнить об этом стоит, потому что
+`clacoto/uvicorn_/uvicorn_mirror.py`; помнить об этом стоит, потому что
 симптом (422) указывает на страницу, а виноват был транспорт проверки.

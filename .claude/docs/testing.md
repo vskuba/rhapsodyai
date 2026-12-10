@@ -85,7 +85,7 @@ BASE_URL=http://localhost:8013 .venv/bin/python3 -m pytest -m pipeline -q
 
 Три случая, когда группы мало:
 
-- **правка в общем месте** — `py_modules/`, `src/uvicorn/routers/`, `conftest.py`,
+- **правка в общем месте** — `clacoto/`, `src/uvicorn/routers/`, `conftest.py`,
   схема БД: задето может быть что угодно, гони всё;
 - **не уверен, какую задел** — гони всё. Три минуты дешевле сорванной приёмки;
 - **перед merge request** — полная сюита обязательна, как бы мала ни была правка.

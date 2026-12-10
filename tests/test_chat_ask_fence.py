@@ -22,7 +22,7 @@ import httpx
 import pytest
 from dotenv import load_dotenv
 
-sys.path.insert(0, 'py_modules')
+sys.path.insert(0, 'clacoto')
 from mysql_.mysql_query import mysql_query_run  # noqa: E402
 
 from tests.constants import TEST_AUTH  # noqa: E402

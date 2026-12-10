@@ -1,6 +1,6 @@
 # AI Framework — движок агентов
 
-> Абстрактный движок живёт в `py_modules/ai/framework/`, конкретная реализация на
+> Абстрактный движок живёт в `clacoto/ai/framework/`, конкретная реализация на
 > pydantic-ai — в `src/ai/framework/agent/`. Запросы к агентам идут не напрямую,
 > а через очередь `ai_framework_model`, которую разбирает фоновый цикл
 > `ai_thread_framework_run()`.
@@ -9,16 +9,16 @@
 
 | Файл | Назначение |
 |------|-----------|
-| `py_modules/ai/framework/ai_framework.py` | `AbstractAiFramework`, `AiFrameworkResult`, исключения, выбор LLM-провайдера |
-| `py_modules/ai/framework/ai_framework_model.py` | `AiFrameworkModel` — датакласс запроса к агенту |
-| `py_modules/ai/framework/ai_framework_manager.py` | `AbstractAiFrameworkManager` (`framework_model_create`, `prompt_system_create`) |
-| `py_modules/ai/ai_thread.py` | Фоновый цикл `ai_thread_framework_run()`: очередь, слоты, TTL |
-| `py_modules/ai/ai_mcp.py` | `AiMcpManager` — подключение MCP-серверов как инструментов |
+| `clacoto/ai/framework/ai_framework.py` | `AbstractAiFramework`, `AiFrameworkResult`, исключения, выбор LLM-провайдера |
+| `clacoto/ai/framework/ai_framework_model.py` | `AiFrameworkModel` — датакласс запроса к агенту |
+| `clacoto/ai/framework/ai_framework_manager.py` | `AbstractAiFrameworkManager` (`framework_model_create`, `prompt_system_create`) |
+| `clacoto/ai/ai_thread.py` | Фоновый цикл `ai_thread_framework_run()`: очередь, слоты, TTL |
+| `clacoto/ai/ai_mcp.py` | `AiMcpManager` — подключение MCP-серверов как инструментов |
 | `src/ai/framework/agent/ai_framework.py` | `AiFrameworkAgent` — реализация на pydantic-ai + failover LLM |
 | `src/ai/framework/agent/ai_framework_model.py` | `AiFrameworkAgentModel` — модель + состояние workflow |
 | `src/ai/framework/agent/ai_framework_manager.py` | Движок workflow: шаги, transitions, вызов инструментов |
 
-Слои: `py_modules/` не знает про `src/` — там только абстракции и инфраструктура.
+Слои: `clacoto/` не знает про `src/` — там только абстракции и инфраструктура.
 Всё, что лезет в БД проекта (`node_llm`, `ai_session`, репозитории), лежит в `src/`.
 
 ## Цепочка вызова
@@ -144,7 +144,7 @@ except asyncio.TimeoutError:
 ## MCP
 
 Один JSON-файл на сервер в `data/mcp/` (`{DATA_DIR}/{MCP_DIR}`), схема —
-`McpConfig` в `py_modules/mcp_/mcp_.py`:
+`McpConfig` в `clacoto/mcp_/mcp_.py`:
 
 ```json
 {

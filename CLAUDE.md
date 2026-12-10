@@ -6,7 +6,7 @@
 - **Telegram Bot** (`main_telegram.py`)
 - **FastAPI/Uvicorn Server** (`main_uvicorn.py`) — Web API + HTML frontend
 
-`py_modules/` — shared libraries, только Python (общий submodule, каталог — `.claude/docs-common/py_modules.md`) | `dashboard/` — общая статика панелей, второй submodule (⚠ раздача ищет файл **сперва у нас**, потом там: свой файл с тем же именем перекрывает общий. ⚠⚠ Общие модули подключаются **абсолютным путём** `/static/js/notification.js` — относительный требовал бы файла на диске проекта, то есть общего submodule при нём не бывает; прогон такого модуля на node — `js_static_run`) | `src/` — application code
+`clacoto/` — shared libraries, только Python (общий submodule, каталог — `.claude/docs-common/clacoto.md`) | `dashboard/` — общая статика панелей, второй submodule (⚠ раздача ищет файл **сперва у нас**, потом там: свой файл с тем же именем перекрывает общий. ⚠⚠ Общие модули подключаются **абсолютным путём** `/static/js/notification.js` — относительный требовал бы файла на диске проекта, то есть общего submodule при нём не бывает; прогон такого модуля на node — `js_static_run`) | `src/` — application code
 
 See `.claude/docs/quickstart.md` for development commands and setup.
 
@@ -19,9 +19,9 @@ See `.claude/docs/database.md` and `.claude/docs/migration.md` for database sche
 инструменты, LLM, трейс, время, тесты, формат документации. `.claude/docs/` описывает, как это
 реализовано именно здесь. При расхождении конкретика из `.claude/docs/` — актуальнее.
 
-⚠️ `.claude/docs-common` — **симлинк на `py_modules/docs`**, общий для всех проектов.
+⚠️ `.claude/docs-common` — **симлинк на `clacoto/docs`**, общий для всех проектов.
 Читается как обычная папка, но правка через него меняет общий репозиторий: коммит идёт в
-`py_modules`, и её увидят соседние проекты. Проектной конкретике там не место.
+`clacoto`, и её увидят соседние проекты. Проектной конкретике там не место.
 
 ## Development Patterns
 
@@ -64,15 +64,15 @@ asyncio.run(telegram_notify_send_owner('your message'))
 |------|---------|
 | `main_uvicorn.py` | App bootstrap (FastAPI/Uvicorn server) |
 | `main_telegram.py` | Telegram bot entry point |
-| `main_browser.py` | Контейнер-браузер: один Chromium, изолированные сессии. Сам сервис — `py_modules/browser_` (общий submodule), здесь только точка входа |
+| `main_browser.py` | Контейнер-браузер: один Chromium, изолированные сессии. Сам сервис — `clacoto/browser_` (общий submodule), здесь только точка входа |
 
 **Знакомства уехали.** Анкеты, живой чат и страница `/admin/dating` живут в отдельном
 проекте **DatingAi**; он ходит сюда по HTTP за браузером (`/api/browser/*`) и за
 агентом анкеты (`/agent/create`, `/agent/name/{name}`) под учёткой `dating_service`.
 Здесь остались агенты, workflow `dating_talk` / `dating_girl_create` и коллекция
 фактов `dating_girl` — они про агентов, а не про анкеты.
-| `py_modules/ai/framework/ai_framework.py` | AI framework base (provider-agnostic) |
-| `py_modules/ai/framework/ai_framework_manager.py` | Base manager: step execution primitives |
+| `clacoto/ai/framework/ai_framework.py` | AI framework base (provider-agnostic) |
+| `clacoto/ai/framework/ai_framework_manager.py` | Base manager: step execution primitives |
 | `src/ai/framework/agent/ai_framework_manager.py` | Workflow engine: steps, transitions, tool invocation |
 | `src/ai/ai_tool.py` | Tool auto-discovery & sync |
 | `src/tool/` | All tools — auto-scanned by category |
@@ -90,7 +90,7 @@ asyncio.run(telegram_notify_send_owner('your message'))
 
 ## Docs Reference
 
-Две папки: `.claude/docs-common/` — универсальные правила (симлинк на `py_modules/docs`,
+Две папки: `.claude/docs-common/` — универсальные правила (симлинк на `clacoto/docs`,
 один источник на все проекты), `.claude/docs/` — устройство этой инсталляции.
 
 ### Универсальные правила — `.claude/docs-common/`
@@ -107,7 +107,7 @@ asyncio.run(telegram_notify_send_owner('your message'))
 | `frontend_rules.md` | SSR-страницы админки, чек-лист новой страницы, локальность зависимостей |
 | `deploy_rules.md` | Blue-Green, конфиг прокси как источник истины, healthcheck, откат |
 | `tool_rules.md` | Два слоя (инструменты и общие библиотеки), куда что писать, контракт функции, докстринг для LLM, ошибки |
-| `py_modules.md` | Общий слой библиотек: что внутри, как подключается, правка чужого репозитория |
+| `clacoto.md` | Общий слой библиотек: что внутри, как подключается, правка чужого репозитория |
 | `project_runtime.md` | Разовое действие в проекте: корень и интерпретатор, прогон кода, запрос к базе без пароля в аргументах |
 | `browser_control.md` | Браузер отдельным сервисом: сессии-контексты, память, живое окно, селекторы, скрипты в страницу |
 | `browser_scenario.md` | Сценарий над страницей: действия, ожидание по признаку, переменные и секреты, сбор данных, трасса |
@@ -132,13 +132,13 @@ asyncio.run(telegram_notify_send_owner('your message'))
 | `quickstart.md` | Запуск через Docker, порты, тесты, переменные `.env` |
 | `testing.md` | Группы тестов по подсистемам: что запускать под свою правку, как делить новые |
 | `testing_browser.md` | Живой Chromium (`tests_browser/`): контейнер ходит наружу мимо сторожа сети, пул вкладок общий. ⚠⚠ Вне `testpaths`: запуск только руками и с согласия человека |
-| `e2e.md` | Страница «Тесты → E2E» (`/admin/e2e`): прогон снимает страницы панели, меряет названные области числами из DOM и рисует рамки на кадре. ⚠ Контейнер-браузер не нужен — голова своя, playwright-овская; ⚠⚠ под root Chrome молча не стартует без `--no-sandbox`. Случаи — `tests_e2e/*.yaml`, каркас — `py_modules/tests_e2e/` |
+| `e2e.md` | Страница «Тесты → E2E» (`/admin/e2e`): прогон снимает страницы панели, меряет названные области числами из DOM и рисует рамки на кадре. ⚠ Контейнер-браузер не нужен — голова своя, playwright-овская; ⚠⚠ под root Chrome молча не стартует без `--no-sandbox`. Случаи — `tests_e2e/*.yaml`, каркас — `clacoto/tests_e2e/` |
 | `testing_llm.md` | Прогон workflow (`tests_llm/`): папка на workflow, утверждения только по трассе — текст ответа не проверяется никогда. ⚠ Метка `llm` идёт сама (подменная модель), `llm_live` — только руками: нода общая с продом |
 | `architecture.md` | Модули, зависимости, Docker-сервисы, очереди |
 | `architecture_rules.md` | Код-правила проекта (общая часть — `docs-common/code_rules.md`) |
 | `worker.md` | Воркеры в `src/worker/`: очереди Redis/asyncio, таймауты, single-flight |
-| `journal.md` | Страница «Журнал» (`/admin/journal`, пункт меню за Opensearch) и её подвкладки. **«Ошибки»:** всё, что пишется уровнем ERROR в любом процессе, попадает туда **само** (обработчик корневого логгера); писать в журнал руками не надо, но сбой сообщать `logger_exception`, а не `logger_info` — иначе он в журнал не попадёт. **«MySQL»:** запросы к базе — строка на **вид** запроса, числа складываются по отпечатку (`hits`, суммарное/среднее/макс время, строки в ответе, значения самого долгого прогона). Ответы базы не хранятся; секреты в значениях вырезаны. Считает `py_modules/mysql_/mysql_watch.py` в памяти процесса, сбрасывает `dashboard/src/page/journal/journal_mysql.py` пачкой раз в полминуты; выключатель — настройка `journal_mysql_enabled` на `/admin/setting`, действует без перезапуска. ⚠ «Журнал» — раздел с подвкладками: соседние добавляются кнопкой и панелью в `dashboard/template/admin/journal.html` |
-| `browser.md` | Контейнер-браузер: как подключён `py_modules/browser_`, страница админки, прокси вебсокета, API :8014, инструменты над страницей. ⚠ Там же §4.3 — **реестр сетевых прокси** (своя страница `/admin/browser/proxy`, не вкладка сайта: выход общий на установку и к закладке не привязан): какие выходы есть и какие живые. **Раздачу он не ведёт** — про потребителей здесь не знают; кому какой выход достанется, решает тот, кто их ведёт, по `check_ip` из списка |
+| `journal.md` | Страница «Журнал» (`/admin/journal`, пункт меню за Opensearch) и её подвкладки. **«Ошибки»:** всё, что пишется уровнем ERROR в любом процессе, попадает туда **само** (обработчик корневого логгера); писать в журнал руками не надо, но сбой сообщать `logger_exception`, а не `logger_info` — иначе он в журнал не попадёт. **«MySQL»:** запросы к базе — строка на **вид** запроса, числа складываются по отпечатку (`hits`, суммарное/среднее/макс время, строки в ответе, значения самого долгого прогона). Ответы базы не хранятся; секреты в значениях вырезаны. Считает `clacoto/mysql_/mysql_watch.py` в памяти процесса, сбрасывает `dashboard/src/page/journal/journal_mysql.py` пачкой раз в полминуты; выключатель — настройка `journal_mysql_enabled` на `/admin/setting`, действует без перезапуска. ⚠ «Журнал» — раздел с подвкладками: соседние добавляются кнопкой и панелью в `dashboard/template/admin/journal.html` |
+| `browser.md` | Контейнер-браузер: как подключён `clacoto/browser_`, страница админки, прокси вебсокета, API :8014, инструменты над страницей. ⚠ Там же §4.3 — **реестр сетевых прокси** (своя страница `/admin/browser/proxy`, не вкладка сайта: выход общий на установку и к закладке не привязан): какие выходы есть и какие живые. **Раздачу он не ведёт** — про потребителей здесь не знают; кому какой выход достанется, решает тот, кто их ведёт, по `check_ip` из списка |
 | `auth.md` | Роли, права, `AuthChecker`, field-level policies |
 | `setting.md` | Таблица `setting`, REST API, `/setting/config` для фронтенда, `gx10_autocompact_limit` |
 | `cronicle.md` | Страница «Настройки → Cronicle» (`/admin/cronicle`): расписание, включатель события, последний удачный прогон за сегодня. ⚠ Нужен `CRONICLE_API_KEY` в `.env` с правами `get_schedule` и `edit_events`; ⚠⚠ «сегодня» считается в поясе настройки `timezone`, а не в UTC |
@@ -162,7 +162,7 @@ asyncio.run(telegram_notify_send_owner('your message'))
 | `ai_framework.md` | Execution flow, агенты, MCP, движок workflow |
 | `llm.md` | Таблицы, цепочка вызова, провайдеры, параллельность, мониторинг |
 | `workflow.md` | Типы шагов, transitions, переменные, правила `tool_invoke` |
-| `tools.md` | Два слоя: общие библиотеки `py_modules` и инструменты `src/tool`; именование, auto-discovery, вызов из workflow |
+| `tools.md` | Два слоя: общие библиотеки `clacoto` и инструменты `src/tool`; именование, auto-discovery, вызов из workflow |
 | `workflow_topic.md` | Темы разговора: шаг `topic_action`, вкладка «Topic & Action». Код ищет метки темы в тексте беседы — словом целиком, считая только разные; прошедшая порог тема уходит в subflow со своими вопросами, и «yes» считает тоже код. ⚠⚠ Рядом доживает старый род шага `branch` со своим слоем — что сносит вторая выкладка, перечислено в §8 |
 | `workflow_trace.md` | Журнал выполнения: схема, токены, `/admin/workflow_trace` |
 | `workflow_history.md` | **Спека, не реализация**: вкладка «History» — история правок workflow (кто, когда, что на что). Заведена после того, как потерянная метка `repeat.count` сломала инвайты **без единой ошибки**, и время поломки искали по чужой базе |
@@ -195,7 +195,7 @@ asyncio.run(telegram_notify_send_owner('your message'))
 | `node.md` | `/api/node`: CRUD нод LLM, `llm_ids` = полная замена, порядок — `rate_limit_at, position` |
 | `gx10.md` | `/api/gx10`: статус и control SSH-хоста через sshpass (SSHPASS в env), кэш 3 с |
 | `playwright.md` | `/admin/playwright` + роутер: **пустой** заглушка, зарезервировано под прокси к контейнеру-браузеру |
-| `event.md` | `py_modules/event_` (fire-and-forget) + `src/event/event_handlers.py`: лог-системы и Telegram по `user.login` |
+| `event.md` | `clacoto/event_` (fire-and-forget) + `src/event/event_handlers.py`: лог-системы и Telegram по `user.login` |
 | `translator.md` | `src/translator/`: сканер папок MD-перевода, подсистема без вызовов |
 | `parser.md` | `src/parser/`: YAML-конфиги парсеров (`html/json/md`→json/qdrant/fact), без вызовов |
 

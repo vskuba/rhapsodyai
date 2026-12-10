@@ -42,7 +42,7 @@ jobs:
           CONF
           # ⚠ Подмена адреса точечная — только `dashboard`. Общая подмена
           # `https://github.com/` увела бы по ssh и сам репозиторий, и
-          # публичный `py_modules`, которым ssh не нужен вовсе.
+          # публичный `clacoto`, которым ssh не нужен вовсе.
           git config --global \
             url."git@github.com:vskuba/dashboard".insteadOf \
             "https://github.com/vskuba/dashboard"
@@ -50,7 +50,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
-          # py_modules и dashboard — git-сабмодули: без них образ соберётся без
+          # clacoto и dashboard — git-сабмодули: без них образ соберётся без
           # половины кода
           submodules: recursive
 
@@ -126,7 +126,7 @@ jobs:
             # ⚠⚠ `--no-recurse-submodules` обязателен, и не ради скорости.
             #
             # По умолчанию git тянет подмодуль `on-demand`: увидев, что указатель
-            # `py_modules` менялся, он пытается достать **каждый** указатель из всех
+            # `clacoto` менялся, он пытается достать **каждый** указатель из всех
             # новых коммитов. А в истории есть два потерянных коммита слоя
             # (`0558e87`, `42632d5`) — их нет ни на origin, ни в одном клоне, — и
             # fetch падает `upload-pack: not our ref`, роняя всю выкладку.
@@ -145,7 +145,7 @@ jobs:
             # `REPO_URL` нельзя: `GITHUB_TOKEN` действует только на свой
             # репозиторий. Поэтому на сервере лежит read-only deploy key
             # самого `dashboard`, и адрес подменяется на ssh — точечно, только
-            # для него: общая подмена увела бы по ssh и публичный `py_modules`.
+            # для него: общая подмена увела бы по ssh и публичный `clacoto`.
             #
             # ⚠ Пишется на каждую выкладку заново: ключ могли подменить, а шаг
             # обязан быть идемпотентным — сервер не хранит состояния, которого
@@ -162,7 +162,7 @@ jobs:
               url."git@github.com:vskuba/dashboard".insteadOf \
               "https://github.com/vskuba/dashboard"
 
-            echo "Обновляем сабмодули py_modules и dashboard..."
+            echo "Обновляем сабмодули clacoto и dashboard..."
             git submodule sync --recursive
             git submodule update --init --recursive --force
 

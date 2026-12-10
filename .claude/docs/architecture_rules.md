@@ -1,6 +1,6 @@
 # Architecture Rules — правила написания кода
 
-> Обязательные правила для всего кода в `src/` и `py_modules/`: префикс функции равен
+> Обязательные правила для всего кода в `src/` и `clacoto/`: префикс функции равен
 > namespace файла, файлы дробятся по ответственности, `src/cronjob/` — только точки входа.
 > Применяются и к новым файлам, и к правкам существующих.
 
@@ -96,7 +96,7 @@ src/ai/ai_llm.py                    ->  ai_llm_node_get()
 |------|---------|
 | `src/tool/fact/fact_collection_.py` | `fact_collection_` |
 | `src/tool/mysql/mysql_.py` | `mysql_` → `mysql_find_by()` |
-| `py_modules/queue_/queue_.py` | `queue_` → `queue_get()` |
+| `clacoto/queue_/queue_.py` | `queue_` → `queue_get()` |
 
 ### Точки входа кронджобов
 
@@ -275,7 +275,7 @@ exceeded» — файл успел стартовать. Нашёл аудит A
 При переименовании проверить, что имя нигде не используется как строка:
 
 ```bash
-grep -rn "старое_имя" src/ py_modules/ tests/ data/uvicorn/
+grep -rn "старое_имя" src/ clacoto/ tests/ data/uvicorn/
 ```
 
 Для инструментов в `src/tool/**` после переименования или перемещения файла вызвать
@@ -299,7 +299,7 @@ done
 Найти файлы, где приватная функция стоит выше публичной (правило 2):
 
 ```bash
-find src py_modules -name '*.py' -not -path '*/__pycache__/*' | while read -r f; do
+find src clacoto -name '*.py' -not -path '*/__pycache__/*' | while read -r f; do
   last_pub=$(grep -nP '^(async )?def [a-z]' "$f" | tail -1 | cut -d: -f1)
   first_priv=$(grep -nP '^(async )?def _' "$f" | head -1 | cut -d: -f1)
   [ -n "$last_pub" ] && [ -n "$first_priv" ] && [ "$first_priv" -lt "$last_pub" ] && echo "$f"
@@ -319,5 +319,5 @@ find src/cronjob -name '*.py' -not -path '*__pycache__*' -not -name 'cronjob.py'
 Найти файлы-кандидаты на дробление:
 
 ```bash
-find src/ py_modules/ -name '*.py' -exec wc -l {} + | sort -rn | head -20
+find src/ clacoto/ -name '*.py' -exec wc -l {} + | sort -rn | head -20
 ```

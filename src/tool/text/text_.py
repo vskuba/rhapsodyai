@@ -323,7 +323,7 @@ async def text_cyrillic_has(text: str) -> dict:
 
     ⚠ Проверяется весь блок `U+0400`–`U+04FF`, а не привычное `[а-яА-Я]`: в
     тот диапазон не входят ни `ё`, ни украинские `є і ї ґ`. Разбор и причины —
-    `py_modules/text_/text_cyrillic.py`, шапка.
+    `clacoto/text_/text_cyrillic.py`, шапка.
 
     Пример:
         text = "Спорю, ты сейчас улыбнулся"

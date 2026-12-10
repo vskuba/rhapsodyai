@@ -9,7 +9,7 @@
 |------|-----------|
 | `main_uvicorn.py` | FastAPI/Uvicorn — Web API + HTML-фронтенд |
 | `main_telegram.py` | Telegram-бот |
-| `py_modules/` | Переиспользуемые библиотеки (не знают про `src/`) |
+| `clacoto/` | Переиспользуемые библиотеки (не знают про `src/`) |
 | `src/` | Код приложения |
 | `tests/` | pytest-сьюита (ходит по HTTP в запущенный uvicorn) |
 
@@ -202,7 +202,7 @@ BASE_URL=http://localhost:8013 .venv/bin/python3 -m pytest tests/ -q
 `tests/conftest.py` и каждый тестовый модуль — одна команда переключает всю сьюиту.
 
 Конфиг — `[tool.pytest.ini_options]` в `pyproject.toml`: `asyncio_mode = "auto"`,
-`pythonpath = [".", "py_modules"]`.
+`pythonpath = [".", "clacoto"]`.
 
 Логинятся все тесты одной QA-учёткой (`tests/constants.py`), поэтому нужны:
 
@@ -237,7 +237,7 @@ chromium: `.venv/bin/python3 -m playwright install chromium`.
 secret `ENV_FILE`, иначе деплой их сотрёт (`deploy.md`).
 
 `.env.local` — то, чем конкретная машина отличается от инсталляции: порты
-админ-инструментов, тестовые учётки. `py_modules/config/config.py` грузит его **поверх**
+админ-инструментов, тестовые учётки. `clacoto/config/config.py` грузит его **поверх**
 `.env` с `override=True`; ключа в нём нет — значение остаётся из `.env`, нет самого файла
 — работает один `.env`. Отдельный `env_file` в compose не нужен: каталог проекта и так
 смонтирован в контейнер (`./:/app`), а override обязателен именно потому, что `.env`
