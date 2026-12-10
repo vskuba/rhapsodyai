@@ -49,7 +49,7 @@ async def ai_tool_sync(force: bool = False) -> int:
     # слияния не происходит.
     #
     # Концом списка приоритет возвращается тому, что в `PYTHONPATH` (`/app` и
-    # `/app/py_modules`), а инструментам это ничего не ломает: проектное они
+    # `/app/clacoto`), а инструментам это ничего не ломает: проектное они
     # зовут полным путём `src.xxx`, слой — короткими namespace.
     if str(src_root) not in sys.path:
         sys.path.append(str(src_root))

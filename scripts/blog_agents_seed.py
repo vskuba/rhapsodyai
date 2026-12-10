@@ -18,7 +18,7 @@ import asyncio
 import json
 import sys
 
-sys.path[:0] = ["/app", "/app/py_modules"]
+sys.path[:0] = ["/app", "/app/clacoto"]
 
 from mysql_.mysql_ import mysql_get_db_async, mysql_pool_get
 

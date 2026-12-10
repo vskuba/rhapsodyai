@@ -80,7 +80,7 @@ COPY . /app
 # намеренно: они импортируются от корня проекта — `dashboard.src.page_*`.
 # Положи `/app/dashboard` сюда, и его `src/` слился бы с `src/` проекта в один
 # namespace-пакет: «где лежит `src.что-то`» перестало бы иметь один ответ.
-ENV PYTHONPATH="/app:/app/py_modules"
+ENV PYTHONPATH="/app:/app/clacoto"
 
 # Создаем папки для данных, если их нет (чтобы не было ошибок доступа)
 RUN mkdir -p data/qdrant_storage data/history data/log data/report data/sqlite3
