@@ -82,7 +82,7 @@ stepAutoSaveTimer = setTimeout(stepAutoSaveFlush, 400);
 
 `AuthChecker` отдаёт `AuthSession` (`user_id`, `username`, `role`);
 `AbstractRepository` о пользователе не знает ничего — и знать не может: он лежит
-в **общем слое** `.clacoto/core/mysql_/repository/abstract_repository.py`, общем для
+в **общем слое** `.clacoto/core/tools/data/mysql_/repository/abstract_repository.py`, общем для
 всех проектов.
 
 ⚠⚠ Отсюда вывод, определяющий место записи: **история пишется на уровне ручки

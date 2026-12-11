@@ -7,7 +7,7 @@
 
 | Файл | Назначение |
 |------|-----------|
-| `.clacoto/core/setting_/setting_.py` | `setting_get()` / `setting_set()` / `setting_delete()` — доступ к таблице |
+| `.clacoto/core/tools/system/setting_/setting_.py` | `setting_get()` / `setting_set()` / `setting_delete()` — доступ к таблице |
 | `src/uvicorn/routers/setting/setting.py` | REST API настроек + `/api/setting/config` |
 | `src/uvicorn/routers/dashboard.py` | Роут страницы `/admin/setting` |
 | `dashboard/template/admin/setting.html` | Страница настроек |
@@ -61,7 +61,7 @@ await setting_delete('timezone', node_id=9)                 # вернуть н�
 UTC.
 
 Отсюда правило: **всё, что уходит человеку, сдвигается перед показом.** Помощники —
-в `.clacoto/core/datetime_/datetime_.py`:
+в `.clacoto/core/tools/system/datetime_/datetime_.py`:
 
 ```python
 offset = await setting_get('timezone', '+0')                 # один раз на список

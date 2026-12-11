@@ -96,7 +96,7 @@ src/ai/ai_llm.py                    ->  ai_llm_node_get()
 |------|---------|
 | `src/tool/fact/fact_collection_.py` | `fact_collection_` |
 | `src/tool/mysql/mysql_.py` | `mysql_` → `mysql_find_by()` |
-| `.clacoto/core/queue_/queue_.py` | `queue_` → `queue_get()` |
+| `.clacoto/core/tools/data/queue_/queue_.py` | `queue_` → `queue_get()` |
 
 ### Точки входа кронджобов
 

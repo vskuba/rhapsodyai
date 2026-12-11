@@ -8,15 +8,15 @@
 
 | Файл | Роль |
 |------|------|
-| `.clacoto/core/ai/ai_thread.py` | Главный dispatcher: читает очередь `ai_framework_model`, запускает asyncio-таски |
-| `.clacoto/core/ai/framework/ai_framework.py` | Базовый класс `AbstractAiFramework`: `llm_model_get()`, `message_history_save()` |
-| `.clacoto/core/ai/framework/ai_framework_model.py` | `AiFrameworkModel` — dataclass запроса (name, prompt, entities_llm, entity_llm_current, thinking_enable, llm_parallel_per_agent_max…) |
+| `.clacoto/core/tools/dev/ai/ai_thread.py` | Главный dispatcher: читает очередь `ai_framework_model`, запускает asyncio-таски |
+| `.clacoto/core/tools/dev/ai/framework/ai_framework.py` | Базовый класс `AbstractAiFramework`: `llm_model_get()`, `message_history_save()` |
+| `.clacoto/core/tools/dev/ai/framework/ai_framework_model.py` | `AiFrameworkModel` — dataclass запроса (name, prompt, entities_llm, entity_llm_current, thinking_enable, llm_parallel_per_agent_max…) |
 | `src/ai/framework/agent/ai_framework.py` | `AiFrameworkAgent` — конкретная реализация: `engine_prepare → engine_run → engine_result_handle`, fallback на следующую LLM при ошибке |
 | `src/ai/framework/agent/ai_framework_manager.py` | Создаёт `AiFrameworkModel`, загружает `entities_llm` из БД, строит system-prompt |
 | `src/ai/ai_llm.py` | `ai_llm_node_get()`, `ai_llm_image_generate()`, `ai_llm_request_log()`, `ai_llm_speed_get()`, `ai_llm_parallel_per_agent_max_get()` |
 | `src/uvicorn/routers/llm/llm.py` | REST API страницы /admin/llm (статистика, список моделей, управление) |
 | `data/uvicorn/template/admin/llm.html` | Фронт мониторинга LLM |
-| `.clacoto/core/queue_/queue_.py` | `queue_get(name)` — простая in-memory `queue.Queue` |
+| `.clacoto/core/tools/data/queue_/queue_.py` | `queue_get(name)` — простая in-memory `queue.Queue` |
 | `migrations/20260101000000_initial_schema.sql` | Схема таблиц `llm`, `node_llm`, `llm_request`, `node` (включая `llm_parallel_per_agent_max`) |
 
 ## Схема таблиц
@@ -70,7 +70,7 @@ framework_model_create()          ← AiFrameworkManager
   - кладёт AiFrameworkModel в queue_get('ai_framework_model')
        │
        ▼
-ai_thread_framework_run()         ← .clacoto/core/ai/ai_thread.py (единственный asyncio-таск)
+ai_thread_framework_run()         ← .clacoto/core/tools/dev/ai/ai_thread.py (единственный asyncio-таск)
   - get_nowait() из очереди
   - считает активные слоты агента: async_task_running.get(name, [])
   - если len(running) < parallel_max → берёт следующую свободную LLM → запускает новый слот
@@ -231,7 +231,7 @@ balance is too low». Это важно, потому что 400 **нет** в �
 reasoning-блок в грамматику не влезает, и с размышлениями нода возвращает пустой
 `content` (замер на ноде). Просьбу собирает вызывающий, не провайдер: workflow-шаг
 `return_response_llm` — из чипсов ответов через `ai_gbnf_enum_grammar`
-(`.clacoto/core/ai/ai_gbnf.py`). Поле понимает только llama.cpp; остальные сервисы его
+(`.clacoto/core/tools/dev/ai/ai_gbnf.py`). Поле понимает только llama.cpp; остальные сервисы его
 не получают — ответ свободный.
 
 ## Генерация изображений — `ai_llm_image_generate()`

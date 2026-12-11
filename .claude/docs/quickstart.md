@@ -237,7 +237,7 @@ chromium: `.venv/bin/python3 -m playwright install chromium`.
 secret `ENV_FILE`, иначе деплой их сотрёт (`deploy.md`).
 
 `.env.local` — то, чем конкретная машина отличается от инсталляции: порты
-админ-инструментов, тестовые учётки. `.clacoto/core/config/config.py` грузит его **поверх**
+админ-инструментов, тестовые учётки. `.clacoto/core/tools/system/config/config.py` грузит его **поверх**
 `.env` с `override=True`; ключа в нём нет — значение остаётся из `.env`, нет самого файла
 — работает один `.env`. Отдельный `env_file` в compose не нужен: каталог проекта и так
 смонтирован в контейнер (`./:/app`), а override обязателен именно потому, что `.env`

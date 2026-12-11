@@ -6,7 +6,7 @@
 > («правый край 1147 при вьюпорте 360»), а не мнение.
 >
 > Методика приёмки, на которой это стоит, — `.claude/docs-common/frontend_check_rules.md`.
-> Общий каркас прогона — `.clacoto/core/tests_e2e/` (едет во все проекты),
+> Общий каркас прогона — `.clacoto/core/tools/dev/tests_e2e/` (едет во все проекты),
 > случаи этой установки — `tests_e2e/*.yaml`.
 
 ## 1. Зачем
@@ -409,7 +409,7 @@ steps:
 | Путь | Что |
 |------|-----|
 | `tests_e2e/*.yaml` | случаи этой установки: имя, описание, страница, ширины, шаги, области, проверки |
-| `.clacoto/core/tests_e2e/` | общий каркас прогона — во всех проектах один: `_case` (чтение YAML), `_probe` (зонд и кадр), `_rule` (вердикты), `_shot` (рамки), `_run` (случай × ширина) |
+| `.clacoto/core/tools/dev/tests_e2e/` | общий каркас прогона — во всех проектах один: `_case` (чтение YAML), `_probe` (зонд и кадр), `_rule` (вердикты), `_shot` (рамки), `_run` (случай × ширина) |
 | `dashboard/src/page/e2e/e2e_run.py` | прогон всех случаев установки; браузер — в `asyncio.to_thread` |
 | `src/cronjob/e2e_run.py` | точка входа Cronicle, раз в сутки |
 | `dashboard/src/page/e2e/e2e_worker.py` | прогон по кнопке: очередь `default`, single-flight |

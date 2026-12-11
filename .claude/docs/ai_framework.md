@@ -1,6 +1,6 @@
 # AI Framework — движок агентов
 
-> Абстрактный движок живёт в `.clacoto/core/ai/framework/`, конкретная реализация на
+> Абстрактный движок живёт в `.clacoto/core/tools/dev/ai/framework/`, конкретная реализация на
 > pydantic-ai — в `src/ai/framework/agent/`. Запросы к агентам идут не напрямую,
 > а через очередь `ai_framework_model`, которую разбирает фоновый цикл
 > `ai_thread_framework_run()`.
@@ -9,11 +9,11 @@
 
 | Файл | Назначение |
 |------|-----------|
-| `.clacoto/core/ai/framework/ai_framework.py` | `AbstractAiFramework`, `AiFrameworkResult`, исключения, выбор LLM-провайдера |
-| `.clacoto/core/ai/framework/ai_framework_model.py` | `AiFrameworkModel` — датакласс запроса к агенту |
-| `.clacoto/core/ai/framework/ai_framework_manager.py` | `AbstractAiFrameworkManager` (`framework_model_create`, `prompt_system_create`) |
-| `.clacoto/core/ai/ai_thread.py` | Фоновый цикл `ai_thread_framework_run()`: очередь, слоты, TTL |
-| `.clacoto/core/ai/ai_mcp.py` | `AiMcpManager` — подключение MCP-серверов как инструментов |
+| `.clacoto/core/tools/dev/ai/framework/ai_framework.py` | `AbstractAiFramework`, `AiFrameworkResult`, исключения, выбор LLM-провайдера |
+| `.clacoto/core/tools/dev/ai/framework/ai_framework_model.py` | `AiFrameworkModel` — датакласс запроса к агенту |
+| `.clacoto/core/tools/dev/ai/framework/ai_framework_manager.py` | `AbstractAiFrameworkManager` (`framework_model_create`, `prompt_system_create`) |
+| `.clacoto/core/tools/dev/ai/ai_thread.py` | Фоновый цикл `ai_thread_framework_run()`: очередь, слоты, TTL |
+| `.clacoto/core/tools/dev/ai/ai_mcp.py` | `AiMcpManager` — подключение MCP-серверов как инструментов |
 | `src/ai/framework/agent/ai_framework.py` | `AiFrameworkAgent` — реализация на pydantic-ai + failover LLM |
 | `src/ai/framework/agent/ai_framework_model.py` | `AiFrameworkAgentModel` — модель + состояние workflow |
 | `src/ai/framework/agent/ai_framework_manager.py` | Движок workflow: шаги, transitions, вызов инструментов |
@@ -144,7 +144,7 @@ except asyncio.TimeoutError:
 ## MCP
 
 Один JSON-файл на сервер в `data/mcp/` (`{DATA_DIR}/{MCP_DIR}`), схема —
-`McpConfig` в `.clacoto/core/mcp_/mcp_.py`:
+`McpConfig` в `.clacoto/core/tools/dev/mcp_/mcp_.py`:
 
 ```json
 {

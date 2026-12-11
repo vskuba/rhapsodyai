@@ -1,6 +1,6 @@
 """Люди панели: заведение, чтение, правка, удаление.
 
-Ручки живут в общем скелете (`.clacoto/core/panel_/panel_user_api.py`, страница
+Ручки живут в общем скелете (`.clacoto/core/tools/web/panel_/panel_user_api.py`, страница
 `.claude/docs-common/panel.md`), а столбцы этой установки — почта и связи с
 узлами — приезжают туда швом `extra_fields`.
 

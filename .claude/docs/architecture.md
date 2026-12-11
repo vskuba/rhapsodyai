@@ -37,7 +37,7 @@
 | `auth/` | Authentication (session, role, permission, field policy) |
 | `browser/` | Контейнер-браузер: пул сессий, живое окно, движок сценариев (точка входа — `main_browser.py`, см. `browser.md`) |
 | `cronjob/` | Scheduled jobs — только точки входа (см. `architecture_rules.md`) |
-| `event/` | `event_handlers.py` — подписки на шину `.clacoto/core/event_` (event_log, Telegram-уведомления) |
+| `event/` | `event_handlers.py` — подписки на шину `.clacoto/core/tools/data/event_` (event_log, Telegram-уведомления) |
 | `faster_whisper/` | Speech-to-text |
 | `mysql_/repository/` | Database repositories for all entities |
 | `parser/` | Data parsers (HTML→JSON, MD→Qdrant, MD→Fact) |
@@ -96,7 +96,7 @@ Cronicle копит две разные кучи, и убираются они �
 | Что | Где | Кто чистит |
 |-----|-----|-----------|
 | История прогонов | `data/cronicle/data/jobs` | сам Cronicle в ночное обслуживание (`maintenance: "04:00"`) по `CRONICLE_job_data_expire_days=3` из `docker-compose.yml` |
-| Архивы суточной ротации логов | `data/cronicle/logs/archives` | `src/cronjob/cronicle_log_cleanup.py` (логика — `.clacoto/core/cronicle_/cronicle_log.py`) |
+| Архивы суточной ротации логов | `data/cronicle/logs/archives` | `src/cronjob/cronicle_log_cleanup.py` (логика — `.clacoto/core/tools/service/cronicle_/cronicle_log.py`) |
 
 Второй крон нужен потому, что **свой лог Cronicle ротирует, но архивы не удаляет
 никогда**: при умолчаниях на проде накопился гигабайт истории прогонов и 30 МБ

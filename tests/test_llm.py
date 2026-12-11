@@ -277,7 +277,7 @@ class TestReasoningDisable:
 
 class TestProviderStrategy:
     """
-    Выбор провайдера по имени модели — `.clacoto/core/ai/provider/`.
+    Выбор провайдера по имени модели — `.clacoto/core/tools/dev/ai/provider/`.
 
     Сборка была цепочкой `if` в одной функции, и особенности сервисов стояли там
     вперемешку: адрес локальной модели зависит от её размера, у Gemini свой класс

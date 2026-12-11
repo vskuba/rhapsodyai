@@ -182,8 +182,8 @@ mysql_.execute → mysql_watch_note     (общий слой: счёт в пам
 
 | Файл | Обязанность |
 |------|-------------|
-| `.clacoto/core/mysql_/mysql_watch.py` | счёт в памяти: отпечаток вида запроса, числа, самый долгий случай |
-| `.clacoto/core/mysql_/mysql_.py` | замер вокруг `execute`/`executemany` в обоих курсорах |
+| `.clacoto/core/tools/data/mysql_/mysql_watch.py` | счёт в памяти: отпечаток вида запроса, числа, самый долгий случай |
+| `.clacoto/core/tools/data/mysql_/mysql_.py` | замер вокруг `execute`/`executemany` в обоих курсорах |
 | `dashboard/src/page/journal/journal_mysql.py` | таблица: сброс пачкой, чтение страницами, чистка |
 | `dashboard/src/page/journal/journal_api.py` | `/api/journal/mysql` |
 | `dashboard/template/admin/journal.html` | панель `#tab-mysql` и её скрипт |

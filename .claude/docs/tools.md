@@ -60,7 +60,7 @@ async def fact_collection_add(name: str) -> dict:
 src/tool/fact/fact_collection_.py   ->  fact_collection_add()
                                         fact_collection_remove_by()
 src/tool/mysql/tables_.py           ->  tables_mysql_find()
-.clacoto/core/mysql_/mysql_.py         ->  mysql_get_db_async()
+.clacoto/core/tools/data/mysql_/mysql_.py         ->  mysql_get_db_async()
 ```
 
 Хвостовое подчёркивание в имени файла в префикс не входит — оно ставится, только чтобы не
@@ -476,5 +476,5 @@ JSON-строку на входе**. У `array_*` это делает `_array_pa
 
 ## 13. MCP как источник инструментов
 
-Инструменты MCP-серверов регистрируются отдельным путём (`.clacoto/core/ai/ai_mcp.py`),
+Инструменты MCP-серверов регистрируются отдельным путём (`.clacoto/core/tools/dev/ai/ai_mcp.py`),
 в таблицу `tool` не попадают и в `src/tool/` не лежат — см. `ai_framework.md`.
