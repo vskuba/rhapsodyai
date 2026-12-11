@@ -662,7 +662,7 @@ def llm_fake_serve():
     started = subprocess.Popen(
         [sys.executable, '-m', 'ai.ai_llm_fake', '--port', str(LLM_FAKE_PORT)],
         cwd=str(pathlib.Path(__file__).resolve().parents[1]),
-        env={**os.environ, 'PYTHONPATH': 'clacoto'},
+        env={**os.environ, 'PYTHONPATH': '.clacoto/core'},
         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     # ⚠ Ждём готовности, а не спим наугад: на холодной машине старт занимает

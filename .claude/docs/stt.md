@@ -178,7 +178,7 @@ now.</think>». Наступили на первом же прогоне сбо�
 
 Коллекция Qdrant `blog_draft`, модель — `fastembed` с
 `paraphrase-multilingual-MiniLM-L12-v2` (та, что уже стоит в
-`clacoto/qdrant_/qdrant_.py`, качать ничего не понадобилось).
+`.clacoto/core/qdrant_/qdrant_.py`, качать ничего не понадобилось).
 
 Точки: `/index` кладёт черновик, `/similar` ищет похожие, `/index/remove`
 убирает. Право то же — `stt:create`, это тот же сценарий соседа.

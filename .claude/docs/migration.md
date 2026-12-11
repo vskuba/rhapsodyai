@@ -12,7 +12,7 @@ main_uvicorn.py → mysql_migration_up() → mysql_seed_up()
 
 ## 1. Миграция схемы — `mysql_migration_up()`
 
-**Файл:** `clacoto/mysql_/migration/mysql_migration_up.py`  
+**Файл:** `.clacoto/core/mysql_/migration/mysql_migration_up.py`  
 **Движок:** [yoyo-migrations](https://ollycope.com/software/yoyo/latest/)  
 **Папка:** `migrations/`
 
@@ -78,7 +78,7 @@ date +%Y%m%d%H%M%S      # 20260831150226
 
 ## 2. Seed данных — `mysql_seed_up()`
 
-**Файл:** `clacoto/mysql_/mysql_seed.py`  
+**Файл:** `.clacoto/core/mysql_/mysql_seed.py`  
 **Папка:** `data/seeds/`
 
 Загружает начальные архитектурные данные (ноды, агенты, workflow, LLM и т.д.) в свежую БД.
@@ -131,7 +131,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 | `GET` | `/api/seed/download/{filename}` | Скачать файл |
 | `DELETE` | `/seed/{filename}` | Удалить файл |
 
-> **Парсер один** — `mysql_seed_split` из `clacoto/mysql_/mysql_seed.py`: его зовут
+> **Парсер один** — `mysql_seed_split` из `.clacoto/core/mysql_/mysql_seed.py`: его зовут
 > и авто-старт, и ручное применение через UI.
 >
 > ⚠ Здесь было **два** парсера, и эта страница их же и описывала: «одинаковая логика,

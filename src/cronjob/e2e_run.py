@@ -19,7 +19,7 @@
 мест не занимается, и запрет «автоматически — никогда» из `testing_browser.md`
 сюда не относится — он про тот пул и про живого Chromium рядом с человеком.
 
-Устройство — `.claude/docs/e2e.md`, каркас — `clacoto/tests_e2e/`.
+Устройство — `.claude/docs/e2e.md`, каркас — `.clacoto/core/tests_e2e/`.
 """
 import asyncio
 import json

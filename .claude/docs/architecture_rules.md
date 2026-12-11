@@ -1,6 +1,6 @@
 # Architecture Rules — правила написания кода
 
-> Обязательные правила для всего кода в `src/` и `clacoto/`: префикс функции равен
+> Обязательные правила для всего кода в `src/` и `.clacoto/core/`: префикс функции равен
 > namespace файла, файлы дробятся по ответственности, `src/cronjob/` — только точки входа.
 > Применяются и к новым файлам, и к правкам существующих.
 
@@ -96,7 +96,7 @@ src/ai/ai_llm.py                    ->  ai_llm_node_get()
 |------|---------|
 | `src/tool/fact/fact_collection_.py` | `fact_collection_` |
 | `src/tool/mysql/mysql_.py` | `mysql_` → `mysql_find_by()` |
-| `clacoto/queue_/queue_.py` | `queue_` → `queue_get()` |
+| `.clacoto/core/queue_/queue_.py` | `queue_` → `queue_get()` |
 
 ### Точки входа кронджобов
 
@@ -275,7 +275,7 @@ exceeded» — файл успел стартовать. Нашёл аудит A
 При переименовании проверить, что имя нигде не используется как строка:
 
 ```bash
-grep -rn "старое_имя" src/ clacoto/ tests/ data/uvicorn/
+grep -rn "старое_имя" src/ .clacoto/core/ tests/ data/uvicorn/
 ```
 
 Для инструментов в `src/tool/**` после переименования или перемещения файла вызвать
@@ -319,5 +319,5 @@ find src/cronjob -name '*.py' -not -path '*__pycache__*' -not -name 'cronjob.py'
 Найти файлы-кандидаты на дробление:
 
 ```bash
-find src/ clacoto/ -name '*.py' -exec wc -l {} + | sort -rn | head -20
+find src/ .clacoto/core/ -name '*.py' -exec wc -l {} + | sort -rn | head -20
 ```

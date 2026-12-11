@@ -48,7 +48,7 @@ RUN chmod -R 777 data/qdrant_storage data/history data/log data/report data/sqli
 ENV PYTHONUNBUFFERED=1
 ENV HF_HUB_OFFLINE=1
 # clacoto — отдельный корень импортов (как в uvicorn-образе)
-ENV PYTHONPATH="/app:/app/clacoto"
+ENV PYTHONPATH="/app:/app/.clacoto/core"
 
 # Команда запуска (соответствует вашему main.py)
 CMD ["python", "main_telegram.py"]

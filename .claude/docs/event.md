@@ -2,11 +2,11 @@
 
 > Асинхронный pub/sub: код вызова шлёт событие, обработчики выполняют его
 > параллельно и независимо. Обработка ошибок не роняет вызывающий код.
-> Ядро: `clacoto/event_/event_.py`, обработчики — `src/event/event_handlers.py`.
+> Ядро: `.clacoto/core/event_/event_.py`, обработчики — `src/event/event_handlers.py`.
 
 ## 1. Ядро
 
-Три функции в `clacoto/event_/event_.py`:
+Три функции в `.clacoto/core/event_/event_.py`:
 
 | Функция | Что делает |
 |---------|-----------|

@@ -300,9 +300,9 @@ services:
     # ⚠ Только `clacoto`, и только на чтение: сервису нужен один файл, а к
     # базе и секретам проекта он отношения не имеет.
     volumes:
-      - ./clacoto:/app/clacoto:ro
+      - ./.clacoto/core:/app/.clacoto/core:ro
     environment:
-      - PYTHONPATH=/app/clacoto
+      - PYTHONPATH=/app/.clacoto/core
       # ⚠ Без буферизации: иначе «слушает 0.0.0.0:8099» и записи о вызовах
       # оседают в буфере, и `docker logs` молчит, пока сервис жив.
       - PYTHONUNBUFFERED=1

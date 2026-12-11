@@ -156,7 +156,7 @@ ERROR — она в журнале. Отсюда единственное тре
 одинаковое у всех запросов. Предпочтение трёхступенчатое:
 
 ```
-код проекта  →  общий слой (clacoto/)  →  чужая библиотека
+код проекта  →  общий слой (.clacoto/core/)  →  чужая библиотека
 ```
 
 Общий слой тоже отодвинут, хотя код наш: он почти весь тонкие обёртки, и кадр останавливался
@@ -182,8 +182,8 @@ mysql_.execute → mysql_watch_note     (общий слой: счёт в пам
 
 | Файл | Обязанность |
 |------|-------------|
-| `clacoto/mysql_/mysql_watch.py` | счёт в памяти: отпечаток вида запроса, числа, самый долгий случай |
-| `clacoto/mysql_/mysql_.py` | замер вокруг `execute`/`executemany` в обоих курсорах |
+| `.clacoto/core/mysql_/mysql_watch.py` | счёт в памяти: отпечаток вида запроса, числа, самый долгий случай |
+| `.clacoto/core/mysql_/mysql_.py` | замер вокруг `execute`/`executemany` в обоих курсорах |
 | `dashboard/src/page/journal/journal_mysql.py` | таблица: сброс пачкой, чтение страницами, чистка |
 | `dashboard/src/page/journal/journal_api.py` | `/api/journal/mysql` |
 | `dashboard/template/admin/journal.html` | панель `#tab-mysql` и её скрипт |
@@ -295,7 +295,7 @@ logging_init(); journal_install_here('cronjob')
 try: {}['нет']
 except Exception as e: logger_exception(f'проверка журнала: {e}')
 "
-PYTHONPATH=clacoto python3 -m mysql_.mysql_query sql \
+PYTHONPATH=.clacoto/core python3 -m mysql_.mysql_query sql \
   "SELECT source, hits, LEFT(message,60) FROM journal ORDER BY last_at DESC LIMIT 5"
 ```
 
@@ -304,7 +304,7 @@ PYTHONPATH=clacoto python3 -m mysql_.mysql_query sql \
 ```bash
 .venv/bin/python3 -m pytest tests/test_journal_mysql.py -q     # группа core
 
-PYTHONPATH=clacoto python3 -m mysql_.mysql_query sql \
+PYTHONPATH=.clacoto/core python3 -m mysql_.mysql_query sql \
   "SELECT source, hits, ROUND(total_ms) total_ms, ROUND(max_ms,1) max_ms,
           LEFT(`query`, 60) FROM journal_mysql ORDER BY total_ms DESC LIMIT 5"
 ```

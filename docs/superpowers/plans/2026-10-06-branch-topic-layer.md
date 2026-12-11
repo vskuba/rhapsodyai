@@ -131,7 +131,7 @@ SELECT 'ГОТОВО' AS этап,
        (SELECT `id` FROM `agent_workflow_step_type` WHERE `name` = 'branch') AS тип_шага;
 ```
 
-⚠ Колонки сверены 06.10.2026 — `PYTHONPATH=clacoto python -m mysql_.mysql_query columns agent_workflow_step_type`. Схема менялась и может поменяться: расходится — **поправить INSERT, а не схему**.
+⚠ Колонки сверены 06.10.2026 — `PYTHONPATH=.clacoto/core python -m mysql_.mysql_query columns agent_workflow_step_type`. Схема менялась и может поменяться: расходится — **поправить INSERT, а не схему**.
 
 ⚠ У `mysql_query` команда идёт **подкомандой**: `python -m mysql_.mysql_query sql "SELECT …"`. Без неё разбор доводов отвечает «invalid choice».
 
@@ -140,7 +140,7 @@ SELECT 'ГОТОВО' AS этап,
 Run:
 ```bash
 cd ~/PycharmProjects/RhapsodyAi
-PYTHONPATH=clacoto python -m mysql_.migration.mysql_migration_pending
+PYTHONPATH=.clacoto/core python -m mysql_.migration.mysql_migration_pending
 ```
 Expected: файл `20261006150000_agent_workflow_branch.sql` в списке к применению.
 
@@ -150,7 +150,7 @@ Expected: файл `20261006150000_agent_workflow_branch.sql` в списке к
 
 Run:
 ```bash
-PYTHONPATH=clacoto python -m mysql_.mysql_query sql \
+PYTHONPATH=.clacoto/core python -m mysql_.mysql_query sql \
   "SHOW COLUMNS FROM agent_workflow_variable LIKE 'type'"
 ```
 Expected: в `Type` присутствует `output`.
@@ -1199,7 +1199,7 @@ git commit -m "Редактор: форма шага branch и стрелка г
 
 Run:
 ```bash
-PYTHONPATH=clacoto python -m mysql_.mysql_query sql \
+PYTHONPATH=.clacoto/core python -m mysql_.mysql_query sql \
   "SELECT b.name, t.name, t.tags FROM agent_workflow_branch_topic t
      JOIN agent_workflow_branch b ON b.id = t.branch_id"
 ```

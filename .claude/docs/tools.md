@@ -1,7 +1,7 @@
 # Tools — два слоя: общие библиотеки и инструменты агентов
 
 > В проекте два слоя переиспользуемого кода, и путать их нельзя.
-> **`clacoto/`** — общие библиотеки: переносимы в любой проект, про этот ничего не
+> **`.clacoto/core/`** — общие библиотеки: переносимы в любой проект, про этот ничего не
 > знают, LLM их не видит. **`src/tool/`** — инструменты агентов и workflow: привязаны к
 > проекту, автоматически попадают в реестр и предлагаются LLM. Инструменты **пользуются**
 > библиотеками, наоборот — никогда.
@@ -12,7 +12,7 @@
 
 ## 1. Чем слои различаются
 
-| | `clacoto/` | `src/tool/` |
+| | `.clacoto/core/` | `src/tool/` |
 |---|---|---|
 | Что это | общие библиотеки | инструменты для LLM |
 | Привязка к проекту | нет, переносимы как есть | да, знают его таблицы и логику |
@@ -36,9 +36,9 @@
 Обычным импортом, без обёрток:
 
 ```python
-from mysql_.mysql_ import mysql_get_db_async     # clacoto/mysql_
-from logging_.logging_ import logger_info        # clacoto/logging_
-from config.config import config_get             # clacoto/config
+from mysql_.mysql_ import mysql_get_db_async     # .clacoto/core/mysql_
+from logging_.logging_ import logger_info        # .clacoto/core/logging_
+from config.config import config_get             # .clacoto/core/config
 
 
 async def fact_collection_add(name: str) -> dict:
@@ -60,7 +60,7 @@ async def fact_collection_add(name: str) -> dict:
 src/tool/fact/fact_collection_.py   ->  fact_collection_add()
                                         fact_collection_remove_by()
 src/tool/mysql/tables_.py           ->  tables_mysql_find()
-clacoto/mysql_/mysql_.py         ->  mysql_get_db_async()
+.clacoto/core/mysql_/mysql_.py         ->  mysql_get_db_async()
 ```
 
 Хвостовое подчёркивание в имени файла в префикс не входит — оно ставится, только чтобы не
@@ -88,7 +88,7 @@ grep -oP '^async def \K[a-z_0-9]+' src/tool/<область>/*.py | sort -u
 | Файл | Назначение |
 |------|-----------|
 | `src/tool/` | Сами инструменты, по одной папке на предметную область |
-| `clacoto/` | Общие библиотеки (submodule, отдельный репозиторий) — каталог в `docs-common/clacoto.md` |
+| `.clacoto/core/` | Общие библиотеки (submodule, отдельный репозиторий) — каталог в `docs-common/clacoto.md` |
 | `src/ai/ai_tool.py` | `ai_tool_sync()` (discovery), `ai_tool_get()`, `ai_tool_args_prepare()` (приведение типов) |
 | `src/uvicorn/routers/tool/tool.py` | REST API: список, sync, изолированный тестовый запуск |
 | `data/uvicorn/template/admin/tool.html` | Страница `/admin/tool` — каталог инструментов и кнопка sync |
@@ -476,5 +476,5 @@ JSON-строку на входе**. У `array_*` это делает `_array_pa
 
 ## 13. MCP как источник инструментов
 
-Инструменты MCP-серверов регистрируются отдельным путём (`clacoto/ai/ai_mcp.py`),
+Инструменты MCP-серверов регистрируются отдельным путём (`.clacoto/core/ai/ai_mcp.py`),
 в таблицу `tool` не попадают и в `src/tool/` не лежат — см. `ai_framework.md`.

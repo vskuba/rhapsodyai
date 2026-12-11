@@ -19,7 +19,7 @@ python_files = ["test_*.py"]
 addopts = "-m 'not llm_live'"
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-pythonpath = [".", "clacoto"]
+pythonpath = [".", ".clacoto/core"]
 
 # Группы тестов по подсистемам. Смысл — прогонять то, что задето правкой, а не всё
 # подряд: полная сюита идёт больше трёх минут, и роль конвейера платит это время на

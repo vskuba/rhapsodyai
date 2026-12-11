@@ -87,7 +87,7 @@ SQL парсится `mysql_seed_split()` **общего слоя** — тем �
 
 ## Автоматическое применение при старте
 
-`clacoto/mysql_/mysql_seed.py` → вызывается в `main_uvicorn.py` после миграции.
+`.clacoto/core/mysql_/mysql_seed.py` → вызывается в `main_uvicorn.py` после миграции.
 
 Логика:
 1. Берёт последний файл `seed_*.sql` из `data/seeds/` (reverse sort по имени)
@@ -109,6 +109,6 @@ SQL парсится `mysql_seed_split()` **общего слоя** — тем �
 | Путь | Роль |
 |------|------|
 | `dashboard/src/panel/panel_seed_api.py` | API роутер |
-| `clacoto/mysql_/mysql_seed.py` | Автоприменение при старте |
+| `.clacoto/core/mysql_/mysql_seed.py` | Автоприменение при старте |
 | `data/seeds/seed_*.sql` | Хранилище seed-файлов |
 | `dashboard/template/admin/seed.html` | UI страница |

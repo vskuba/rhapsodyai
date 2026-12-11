@@ -12,7 +12,7 @@ This file provides foundational guidance and instructions to the Gemini CLI agen
 
 ### Core Directory Layout
 
-*   **`clacoto/` (Shared Core Libraries)**:
+*   **`.clacoto/core/` (Shared Core Libraries)**:
     *   `ai/` - AI framework core: agents, tasks, MCP, tools, and session managers.
     *   `config/` - Configuration wrapper utilizing dotenv.
     *   `flux_schnell/` - Image generation integrations (Flux/SDXL).
@@ -109,14 +109,14 @@ You can query and interact with the local MySQL container directly on port 3302 
 Gemini CLI MUST strictly follow these paradigms when modifying code.
 
 ### A. Queue Integration
-We utilize a custom synchronous in-memory queue wrapper (`clacoto/queue_/queue_.py`) based on standard `queue.Queue`, which is accessed non-blockingly (e.g., via `get_nowait()`).
+We utilize a custom synchronous in-memory queue wrapper (`.clacoto/core/queue_/queue_.py`) based on standard `queue.Queue`, which is accessed non-blockingly (e.g., via `get_nowait()`).
 -   Initialize queues inside bootstrap files (`main_*.py`) using `queue_init(list_of_names)`.
 -   Use `queue_get(name)` to retrieve queues. Do not instantiate queues manually.
 -   The initialized queues differ by entry point:
     *   **FastAPI / Web mode (`main_uvicorn.py`)**: `'chat'`, `'chat_response'`, `'chat_input_send'`, `'task'`, `'task_abort'`, `'task_complete'`, `'task_continue'`, `'tool'`, `'agent_abort'`, `'agent_response'`, `'ai_framework_model'`.
     *   **Telegram bot mode (`main_telegram.py`)**: `'task'`, `'agent'`, `'agent_abort'`, `'agent_response'`, `'telegram_response'`.
 
-### B. AI Framework Engine (`clacoto/ai/framework/`)
+### B. AI Framework Engine (`.clacoto/core/ai/framework/`)
 -   **Key Framework Components**:
     *   **`AbstractAiFramework`**: Base class handling standard lifecycle hooks.
     *   **`AiFrameworkAgent`**: Interactive conversation flow, multi-turn, with tool execution.
@@ -124,7 +124,7 @@ We utilize a custom synchronous in-memory queue wrapper (`clacoto/queue_/queue_.
     *   **`AiFrameworkManager` / `AiFrameworkTaskManager`**: Framework lifecycle managers.
 -   **Core Execution Flow**:
     `Queue → ai_thread_framework_run() → Framework Instance → engine_prepare() → engine_run() → engine_result_handle() → on_complete callback`
--   **Model Context Protocol (MCP)**: Dynamic client-side integrations should utilize MCP server protocol configured under `data/mcp/*.json`. Configuration schemas and schema validations (e.g., `McpTool`, `McpToolInputSchema`, `McpConfig`) are managed inside `clacoto/mcp_/mcp_.py`.
+-   **Model Context Protocol (MCP)**: Dynamic client-side integrations should utilize MCP server protocol configured under `data/mcp/*.json`. Configuration schemas and schema validations (e.g., `McpTool`, `McpToolInputSchema`, `McpConfig`) are managed inside `.clacoto/core/mcp_/mcp_.py`.
 
 ### C. Admin Dashboard UI (`data/uvicorn/template/admin/`)
 The frontend is a server-side Jinja2-rendered portal utilizing a **Master-Detail** layout with **Vanilla JS ES Modules**.
