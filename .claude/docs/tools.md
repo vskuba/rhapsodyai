@@ -36,8 +36,8 @@
 Обычным импортом, без обёрток:
 
 ```python
-from mysql_.mysql_ import mysql_get_db_async     # .clacoto/core/mysql_
-from logging_.logging_ import logger_info        # .clacoto/core/logging_
+from mysql_.mysql_ import mysql_get_db_async     # .clacoto/core/tools/data/mysql_
+from logging_.logging_ import logger_info        # .clacoto/core/tools/system/logging_
 from config.config import config_get             # .clacoto/core/config
 
 
